@@ -1,4 +1,5 @@
 import json
+import random
 import asyncio
 from pyscript import document, window
 from pyodide.ffi import create_proxy
@@ -6,14 +7,17 @@ from pyodide.ffi import create_proxy
 # Bingo squares' text
 
 SQUARES = [
-    "Attended a Python local meetup", "Won a book in a raffle or event", "Put new stickers on my laptop", "Gave or attended a talk or workshop", "Became friends with Pythonists",
-    "Visited a new city thanks to Python", "Donated to the PSF", "Contributed to open source", "Volunteered at a Python event", "Helped someone learn Python",
-    "Learned a new Python library", "Got cool swag from a sponsor", "Love for Python", "Expressed public thanks to someone in the community", "Collaborated on a Python project",
-    "Attended a Python conference", "Joined a Python community online", "Donated to a Python community initiative", "Asked my employer to sponsor a Python event", "Felt inspired by a talk",
-    "Mentored or was mentored", "Asked a question at an event", "Supported a Python diversity initiative", "Tried a new Python tool", "Felt proud to be part of the Python community"
+    "Contributed to open source", "Attended a Python conference", "Helped someone learn Python", "Got cool swag from a sponsor", "Asked a question at an event",
+    "Put new stickers on my laptop", "Felt inspired by a talk", "Joined a Python community online", "Donated to the PSF", "Learned a new Python library",
+    "Volunteered at a Python event", "Became friends with Pythonists", "Love for Python", "Mentored or was mentored", "Visited a new city thanks to Python",
+    "Tried a new Python tool", "Asked my employer to sponsor a Python event", "Attended a Python local meetup", "Collaborated on a Python project", "Won a book in a raffle or event",
+    "Gave or attended a talk or workshop", "Donated to a Python community initiative", "Expressed public thanks to someone in the community", "Felt proud to be part of the Python community", "Supported a Python diversity initiative"
 ]
 
-STORAGE_KEY = "python_community_bingo_state"
+# Year-specific key so last edition's saved board doesn't map onto the new layout
+STORAGE_KEY = "python_community_bingo_2026_state"
+ORDER_KEY = "python_community_bingo_2026_order"
+CENTER = 12
 
 # State management
 
@@ -30,8 +34,30 @@ def load_state():
 def save_state(state):
     window.localStorage.setItem(STORAGE_KEY, json.dumps(state))
 
+def load_order():
+    stored = window.localStorage.getItem(ORDER_KEY)
+    if stored:
+        try:
+            order = json.loads(stored)
+            # Only trust a saved order that holds exactly the current squares
+            if sorted(order) == sorted(SQUARES) and order[CENTER] == SQUARES[CENTER]:
+                return order
+        except:
+            pass
+    return list(SQUARES)
+
+def save_order(order):
+    window.localStorage.setItem(ORDER_KEY, json.dumps(order))
+
+def shuffled_order():
+    # Shuffle every square except the center one, which stays put
+    others = SQUARES[:CENTER] + SQUARES[CENTER + 1:]
+    random.shuffle(others)
+    return others[:CENTER] + [SQUARES[CENTER]] + others[CENTER:]
+
 # Global state
 current_state = load_state()
+current_order = load_order()
 
 # Logic
 
@@ -89,7 +115,7 @@ def render_grid():
     grid = document.getElementById("bingo-grid")
     grid.innerHTML = ""
     
-    for i, text in enumerate(SQUARES):
+    for i, text in enumerate(current_order):
         square = document.createElement("div")
         square.className = "bingo-square"
         square.innerText = text
@@ -113,10 +139,13 @@ def render_grid():
 # Button handler functions
 
 def on_reset(e):
-    global current_state
+    global current_state, current_order
     # Keep center square checked
     current_state = [False] * 12 + [True] + [False] * 12
     save_state(current_state)
+    # Give the board a fresh layout
+    current_order = shuffled_order()
+    save_order(current_order)
     render_grid()
     document.getElementById("celebration-banner").classList.add("hidden")
 
@@ -200,7 +229,7 @@ async def on_download(e):
 async def main():
     # Set intro text
     document.getElementById("intro-title").innerText = "Welcome to the Python Holiday Bingo!"
-    document.getElementById("intro-body").innerText = "Celebrate the end of 2025 by marking off your Python community achievements. This is a community initiative in support of the Python Software Foundation (PSF). Can you get a bingo? Share your card and consider donating to support our ecosystem!"
+    document.getElementById("intro-body").innerText = "Celebrate the end of 2026 by marking off your Python community achievements. This is a community initiative in support of the Python Software Foundation (PSF). Can you get a bingo? Share your card and consider donating to support our ecosystem!"
     render_grid()
     
     # Event Listeners

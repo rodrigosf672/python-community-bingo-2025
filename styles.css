@@ -11,8 +11,8 @@
     line-height: 1.2;
     cursor: pointer;
     transition: all 0.2s ease-out;
-    background-color: rgba(30, 41, 59, 0.5); /* slate-800/50 */
-    border: 1px solid rgba(71, 85, 105, 0.5); /* slate-600/50 */
+    background-color: rgba(55, 118, 171, 0.12); /* Python blue #3776AB, faint tint */
+    border: 1px solid rgba(75, 139, 190, 0.35); /* Python blue #4B8BBE */
     border-radius: 0.5rem;
     user-select: none;
     color: #cbd5e1; /* slate-300 */
@@ -20,17 +20,17 @@
 
 /* Hover effect for unchecked squares */
 .bingo-square:hover:not(.checked) {
-    background-color: rgba(51, 65, 85, 0.8);
+    background-color: rgba(55, 118, 171, 0.25);
     transform: translateY(-2px);
-    border-color: #facc15; /* yellow-400 */
+    border-color: #FFD43B; /* Python yellow */
 }
 
 /* Checked State */
 .bingo-square.checked {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); /* blue-500 to blue-600 */
+    background: linear-gradient(135deg, #4B8BBE 0%, #306998 100%); /* Python blues */
     color: #ffffff;
     font-weight: 700;
-    border-color: #60a5fa; /* blue-400 */
+    border-color: #FFD43B; /* Python yellow */
     transform: scale(1.05);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -38,11 +38,12 @@
 
 /* Center Square Special Style */
 .bingo-square.center-square {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* amber-500 to amber-600 */
-    color: white;
+    background: linear-gradient(135deg, #FFD43B 0%, #FFB000 100%); /* Python yellow */
+    color: #1e3a5f; /* deep Python-blue text for contrast */
     font-weight: 800;
     font-size: 0.8rem;
-    border-color: #fbbf24;
+    border-color: #FFE873;
+    text-shadow: none;
 }
 
 /* Responsive adjustments */

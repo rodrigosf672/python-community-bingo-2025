@@ -1,4 +1,4 @@
-# Python Community Bingo 2025
+# Python Community Bingo 2026
 
 Welcome to the Python Community Bingo!
 
